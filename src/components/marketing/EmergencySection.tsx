@@ -29,10 +29,11 @@ export default function EmergencySection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="emergency" className="py-24 px-4 sm:px-6 lg:px-8" ref={ref}>
+    <section id="emergency" className="py-24 px-4 sm:px-6 lg:px-8 relative" ref={ref}>
+      <div className="section-divider absolute top-0 left-1/2 -translate-x-1/2 w-[80%]" />
       <div className="max-w-[1400px] mx-auto">
         <motion.div
-          className="relative overflow-hidden"
+          className="relative overflow-hidden shimmer-border"
           style={{
             background: "linear-gradient(135deg, rgba(255,142,142,0.06), rgba(255,142,142,0.02))",
             borderRadius: 40,
@@ -60,7 +61,7 @@ export default function EmergencySection() {
                   <span className="text-xs font-semibold text-[#FF8E8E] tracking-wide">24/7 EMERGENCY SERVICES</span>
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4" style={{ letterSpacing: "-0.03em" }}>
-                  Every Second<br />Counts
+                  Every Second<br /><span className="text-gradient-vivid">Counts</span>
                 </h2>
                 <p className="text-base text-[#7A7A7A] max-w-md leading-relaxed mb-8">
                   Our Level-1 Trauma Center operates around the clock with a dedicated emergency team, advanced life support ambulances, and helicopter evacuation capabilities.
@@ -97,7 +98,7 @@ export default function EmergencySection() {
                 ].map((item, i) => (
                   <motion.div
                     key={item.label}
-                    className="floating-card p-5 text-center"
+                    className="floating-card stat-card-glow p-5 text-center"
                     style={{ borderRadius: 24, background: item.bg }}
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={isInView ? { opacity: 1, scale: 1 } : {}}

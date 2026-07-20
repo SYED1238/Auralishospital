@@ -9,11 +9,25 @@ export default function CinematicHero() {
   const isInView = useInView(ref, { once: true });
 
   return (
-    <section ref={ref} className="relative pt-32 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-      {/* Background Glow Orbs */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] pointer-events-none opacity-20">
-        <div className="w-full h-full rounded-full" style={{ background: "radial-gradient(circle, #D8F200 0%, rgba(167,216,255,0.4) 50%, transparent 70%)" }} />
+    <section ref={ref} className="relative pt-28 sm:pt-36 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden aurora-mesh noise-overlay">
+      {/* Animated Aurora Orbs */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden">
+        <div
+          className="absolute top-[10%] left-[15%] w-[500px] h-[500px] rounded-full opacity-[0.12]"
+          style={{ background: "radial-gradient(circle, #D8F200 0%, transparent 65%)", filter: "blur(60px)", animation: "aurora-drift 14s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute top-[40%] right-[10%] w-[400px] h-[400px] rounded-full opacity-[0.08]"
+          style={{ background: "radial-gradient(circle, #A7D8FF 0%, transparent 65%)", filter: "blur(60px)", animation: "aurora-drift-2 18s ease-in-out infinite" }}
+        />
+        <div
+          className="absolute bottom-[5%] left-[40%] w-[350px] h-[350px] rounded-full opacity-[0.06]"
+          style={{ background: "radial-gradient(circle, #7AE582 0%, transparent 65%)", filter: "blur(60px)", animation: "aurora-drift-3 20s ease-in-out infinite" }}
+        />
       </div>
+
+      {/* Subtle Grid Overlay */}
+      <div className="absolute inset-0 bg-grid-pattern opacity-40 pointer-events-none" />
 
       <div className="max-w-[1400px] mx-auto relative z-10">
         {/* Main Header Content */}
@@ -21,92 +35,112 @@ export default function CinematicHero() {
           className="text-center max-w-4xl mx-auto mb-16"
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] as const }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
         >
           {/* Badge */}
           <motion.div
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-6"
+            className="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full mb-8 shimmer-border"
             style={{
-              background: "rgba(216, 242, 0, 0.12)",
-              border: "1px solid rgba(216, 242, 0, 0.3)",
+              background: "rgba(255, 255, 255, 0.7)",
+              backdropFilter: "blur(12px)",
+              borderRadius: 999,
             }}
             initial={{ scale: 0.9, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ delay: 0.2 }}
+            transition={{ delay: 0.3, type: "spring", stiffness: 200 }}
           >
-            <span className="w-2 h-2 rounded-full bg-[#D8F200] animate-pulse" />
-            <span className="text-xs font-semibold tracking-wide text-[#181818]">
-              NEXT-GEN HOSPITAL OPERATING SYSTEM
+            <span className="w-2 h-2 rounded-full bg-[#D8F200] glow-dot" />
+            <span className="text-[11px] font-bold tracking-[0.15em] text-[#181818] uppercase">
+              Next-Gen Hospital Operating System
             </span>
           </motion.div>
 
           {/* Headline */}
-          <h1
-            className="text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight mb-6 leading-[1.08]"
+          <motion.h1
+            className="text-4xl sm:text-6xl lg:text-[5.5rem] font-bold tracking-tight mb-6 leading-[1.06]"
             style={{ letterSpacing: "-0.04em" }}
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.15, duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
           >
             The Future of Healthcare,
             <br />
-            <span className="text-gradient">Engineered for Life.</span>
-          </h1>
+            <span className="text-gradient-vivid">Engineered for Life.</span>
+          </motion.h1>
 
           {/* Subtitle */}
-          <p className="text-base sm:text-xl text-[#7A7A7A] max-w-2xl mx-auto leading-relaxed mb-8">
+          <motion.p
+            className="text-base sm:text-lg lg:text-xl text-[#7A7A7A] max-w-2xl mx-auto leading-relaxed mb-10"
+            initial={{ opacity: 0 }}
+            animate={isInView ? { opacity: 1 } : {}}
+            transition={{ delay: 0.3, duration: 0.8 }}
+          >
             Auralis Health unites world-class medical specialists, AI-powered diagnostic precision, and luxury patient care into one seamless hospital ecosystem.
-          </p>
+          </motion.p>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <motion.div
+            className="flex flex-wrap items-center justify-center gap-4"
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.45, duration: 0.8 }}
+          >
             <motion.a
               href="#booking"
-              className="px-8 py-4 rounded-2xl text-sm font-bold flex items-center gap-2"
+              className="group px-8 py-4 rounded-2xl text-sm font-bold flex items-center gap-2.5 relative overflow-hidden"
               style={{
                 background: "linear-gradient(135deg, #D8F200, #B8D000)",
                 color: "#181818",
-                boxShadow: "0 8px 32px rgba(216,242,0,0.3)",
+                boxShadow: "0 8px 32px rgba(216,242,0,0.3), 0 0 0 1px rgba(216,242,0,0.2)",
               }}
-              whileHover={{ scale: 1.04, boxShadow: "0 12px 40px rgba(216,242,0,0.4)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 12px 48px rgba(216,242,0,0.45), 0 0 0 1px rgba(216,242,0,0.3)" }}
               whileTap={{ scale: 0.96 }}
             >
-              <span>📅</span> Book an Appointment
+              <span className="relative z-10 flex items-center gap-2.5">
+                <span>📅</span> Book an Appointment
+              </span>
             </motion.a>
 
             <Link href="/patient">
               <motion.div
-                className="px-8 py-4 rounded-2xl text-sm font-semibold flex items-center gap-2"
+                className="px-8 py-4 rounded-2xl text-sm font-semibold flex items-center gap-2.5 shimmer-border"
                 style={{
-                  background: "rgba(255,255,255,0.8)",
-                  border: "1px solid rgba(0,0,0,0.08)",
-                  backdropFilter: "blur(12px)",
+                  background: "rgba(255,255,255,0.85)",
+                  backdropFilter: "blur(16px)",
+                  borderRadius: 16,
                 }}
-                whileHover={{ scale: 1.04, background: "#FFFFFF" }}
+                whileHover={{ scale: 1.04, background: "rgba(255,255,255,0.95)" }}
                 whileTap={{ scale: 0.96 }}
               >
                 <span>🔑</span> Access Portals →
               </motion.div>
             </Link>
-          </div>
+          </motion.div>
         </motion.div>
 
-        {/* Stats Strip */}
+        {/* Stats Strip with Glow Effect */}
         <motion.div
           className="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16"
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ delay: 0.4, duration: 0.8 }}
+          transition={{ delay: 0.55, duration: 0.8 }}
         >
           {[
-            { label: "Patient Satisfaction", value: "99.8%", color: "#7AE582" },
-            { label: "Expert Physicians", value: "500+", color: "#A7D8FF" },
-            { label: "Emergency Response", value: "< 7 min", color: "#FF8E8E" },
-            { label: "Specialized Depts", value: "50+", color: "#D8F200" },
-          ].map((stat) => (
+            { label: "Patient Satisfaction", value: "99.8%", icon: "💚", accent: "#7AE582" },
+            { label: "Expert Physicians", value: "500+", icon: "👨‍⚕️", accent: "#A7D8FF" },
+            { label: "Emergency Response", value: "< 7 min", icon: "🚑", accent: "#FF8E8E" },
+            { label: "Specialized Depts", value: "50+", icon: "🏥", accent: "#D8F200" },
+          ].map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="floating-card p-5 text-center"
+              className="stat-card-glow floating-card p-5 text-center"
               style={{ borderRadius: 24 }}
-              whileHover={{ y: -4 }}
+              initial={{ opacity: 0, y: 15, scale: 0.96 }}
+              animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
+              transition={{ delay: 0.6 + i * 0.08, duration: 0.6, ease: [0.16, 1, 0.3, 1] as const }}
+              whileHover={{ y: -6 }}
             >
+              <div className="text-lg mb-1">{stat.icon}</div>
               <div className="text-2xl sm:text-3xl font-bold tracking-tight mb-1" style={{ color: "#181818" }}>
                 {stat.value}
               </div>
@@ -115,21 +149,20 @@ export default function CinematicHero() {
           ))}
         </motion.div>
 
-        {/* ═══ ELEGANT PRODUCT SHOWCASE MOCKUP (FRAME ONLY - NOT INTERACTIVE DASHBOARD) ═══ */}
+        {/* ═══ PRODUCT SHOWCASE MOCKUP ═══ */}
         <motion.div
           className="relative max-w-5xl mx-auto"
           initial={{ opacity: 0, y: 40, scale: 0.96 }}
           animate={isInView ? { opacity: 1, y: 0, scale: 1 } : {}}
-          transition={{ delay: 0.6, duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
+          transition={{ delay: 0.8, duration: 1, ease: [0.16, 1, 0.3, 1] as const }}
         >
           {/* Glass Tablet Frame Mockup */}
           <div
-            className="floating-card p-3 relative overflow-hidden"
+            className="floating-card-premium p-3 relative overflow-hidden shimmer-border"
             style={{
               borderRadius: 36,
-              background: "linear-gradient(135deg, rgba(255,255,255,0.9), rgba(245,244,241,0.6))",
-              border: "1px solid rgba(0,0,0,0.08)",
-              boxShadow: "0 32px 96px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.04)",
+              background: "linear-gradient(135deg, rgba(255,255,255,0.92), rgba(245,244,241,0.7))",
+              boxShadow: "0 40px 120px rgba(0,0,0,0.1), 0 12px 32px rgba(0,0,0,0.04), 0 0 0 1px rgba(255,255,255,0.6) inset",
             }}
           >
             {/* Tablet Bezel Bar */}
@@ -209,7 +242,7 @@ export default function CinematicHero() {
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold">Live Vitals Telemetry</span>
-                      <span className="w-2 h-2 rounded-full bg-[#7AE582] animate-pulse" />
+                      <span className="w-2 h-2 rounded-full bg-[#7AE582] glow-dot" />
                     </div>
                     <p className="text-lg font-bold text-[#181818]">118/76 <span className="text-xs font-normal text-[#7A7A7A]">mmHg</span></p>
                   </motion.div>

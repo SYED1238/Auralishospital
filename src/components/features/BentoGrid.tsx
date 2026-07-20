@@ -230,7 +230,8 @@ export default function BentoGrid() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="features" className="py-24 px-4 sm:px-6 lg:px-8" ref={ref}>
+    <section id="features" className="py-24 px-4 sm:px-6 lg:px-8 relative" ref={ref}>
+      <div className="section-divider absolute top-0 left-1/2 -translate-x-1/2 w-[80%]" />
       <div className="max-w-[1400px] mx-auto">
         {/* Section Header */}
         <motion.div
@@ -254,7 +255,7 @@ export default function BentoGrid() {
           >
             Everything a Modern
             <br />
-            Hospital Needs
+            <span className="text-gradient-vivid">Hospital Needs</span>
           </h2>
           <p className="text-base text-[#7A7A7A] max-w-lg mx-auto">
             Ten integrated modules powering the future of patient care, from AI diagnostics to real-time analytics.
@@ -266,7 +267,7 @@ export default function BentoGrid() {
           {features.map((feature, i) => (
             <motion.div
               key={feature.title}
-              className={`floating-card p-6 cursor-pointer group ${feature.span}`}
+              className={`floating-card-premium stat-card-glow p-6 cursor-pointer group ${feature.span}`}
               style={{
                 background: feature.gradient,
                 borderColor: `${feature.color}15`,

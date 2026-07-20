@@ -337,3 +337,216 @@ body {
   transform: rotate(-90deg);
   transform-origin: 50% 50%;
 }
+
+/* ═══════════════════════════════════════════════════════════
+   PREMIUM VISUAL EFFECTS — Lightweight CSS-only animations
+   Optimized for 6GB RAM mobile & laptop performance
+   ═══════════════════════════════════════════════════════════ */
+
+/* ─── Aurora Mesh Background ─── */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate(0%, 0%) scale(1); }
+  25% { transform: translate(5%, -8%) scale(1.05); }
+  50% { transform: translate(-3%, 5%) scale(0.98); }
+  75% { transform: translate(8%, 3%) scale(1.02); }
+}
+
+@keyframes aurora-drift-2 {
+  0%, 100% { transform: translate(0%, 0%) scale(1.02); }
+  25% { transform: translate(-6%, 5%) scale(0.97); }
+  50% { transform: translate(4%, -6%) scale(1.04); }
+  75% { transform: translate(-5%, -3%) scale(1); }
+}
+
+@keyframes aurora-drift-3 {
+  0%, 100% { transform: translate(0%, 0%) scale(0.98); }
+  25% { transform: translate(7%, 4%) scale(1.03); }
+  50% { transform: translate(-5%, -7%) scale(1); }
+  75% { transform: translate(3%, 6%) scale(0.96); }
+}
+
+.aurora-mesh {
+  position: relative;
+  overflow: hidden;
+}
+
+.aurora-mesh::before,
+.aurora-mesh::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.aurora-mesh::before {
+  top: -20%;
+  left: -10%;
+  width: 60%;
+  height: 60%;
+  background: radial-gradient(circle, rgba(216, 242, 0, 0.12) 0%, transparent 70%);
+  animation: aurora-drift 12s ease-in-out infinite;
+}
+
+.aurora-mesh::after {
+  bottom: -15%;
+  right: -10%;
+  width: 50%;
+  height: 50%;
+  background: radial-gradient(circle, rgba(167, 216, 255, 0.1) 0%, transparent 70%);
+  animation: aurora-drift-2 15s ease-in-out infinite;
+}
+
+/* ─── Shimmer Border Effect ─── */
+@keyframes border-shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shimmer-border {
+  position: relative;
+  z-index: 1;
+}
+
+.shimmer-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    120deg,
+    rgba(0, 0, 0, 0.06) 0%,
+    rgba(216, 242, 0, 0.3) 25%,
+    rgba(167, 216, 255, 0.2) 50%,
+    rgba(216, 242, 0, 0.3) 75%,
+    rgba(0, 0, 0, 0.06) 100%
+  );
+  background-size: 300% 300%;
+  animation: border-shimmer 6s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─── Premium Text Gradient (Enhanced) ─── */
+.text-gradient-vivid {
+  background: linear-gradient(
+    135deg,
+    #181818 0%,
+    #D8F200 40%,
+    #7BC4FF 60%,
+    #181818 100%
+  );
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease infinite;
+}
+
+/* ─── Glowing Accent Dot ─── */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 4px rgba(216, 242, 0, 0.4), 0 0 12px rgba(216, 242, 0, 0.2); }
+  50% { box-shadow: 0 0 8px rgba(216, 242, 0, 0.6), 0 0 24px rgba(216, 242, 0, 0.3); }
+}
+
+.glow-dot {
+  animation: glow-pulse 2.5s ease-in-out infinite;
+}
+
+/* ─── Stat Card Hover Glow ─── */
+.stat-card-glow {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stat-card-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(circle at 50% 120%, rgba(216, 242, 0, 0.08) 0%, transparent 60%);
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.stat-card-glow:hover::after {
+  opacity: 1;
+}
+
+.stat-card-glow:hover {
+  border-color: rgba(216, 242, 0, 0.2);
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(216, 242, 0, 0.1);
+}
+
+/* ─── Section Divider Gradient ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(216, 242, 0, 0.3), rgba(167, 216, 255, 0.2), transparent);
+  border: none;
+  margin: 0;
+}
+
+/* ─── Floating Card Enhanced ─── */
+.floating-card-premium {
+  background: #FFFFFF;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: var(--shadow-float);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.floating-card-premium::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.8s ease;
+  pointer-events: none;
+}
+
+.floating-card-premium:hover::before {
+  left: 130%;
+}
+
+.floating-card-premium:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-float-xl);
+  border-color: rgba(216, 242, 0, 0.15);
+}
+
+/* ─── Noise Texture Overlay ─── */
+.noise-overlay {
+  position: relative;
+}
+
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* ─── Grid Pattern Background ─── */
+.bg-grid-pattern {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+

@@ -53,7 +53,9 @@ export default function AboutSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8" ref={ref}>
+    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8 relative" ref={ref}>
+      {/* Section Divider */}
+      <div className="section-divider absolute top-0 left-1/2 -translate-x-1/2 w-[80%]" />
       <div className="max-w-[1400px] mx-auto">
         {/* Header */}
         <motion.div
@@ -71,7 +73,7 @@ export default function AboutSection() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight mb-4" style={{ letterSpacing: "-0.03em" }}>
             Redefining Healthcare
             <br />
-            <span className="text-gradient">Since 2001</span>
+            <span className="text-gradient-vivid">Since 2001</span>
           </h2>
           <p className="text-base text-[#7A7A7A] max-w-2xl mx-auto leading-relaxed">
             For over two decades, Auralis Health has been at the forefront of medical innovation — combining compassionate care with cutting-edge technology to transform patient outcomes worldwide.
@@ -83,7 +85,7 @@ export default function AboutSection() {
           {stats.map((stat, i) => (
             <motion.div
               key={stat.label}
-              className="floating-card p-5 text-center"
+              className="floating-card stat-card-glow p-5 text-center"
               style={{ borderRadius: 24 }}
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -100,7 +102,7 @@ export default function AboutSection() {
         {/* Mission + Vision */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-16">
           <motion.div
-            className="floating-card p-8"
+            className="floating-card-premium shimmer-border p-8"
             style={{
               borderRadius: 32,
               background: "linear-gradient(135deg, rgba(216,242,0,0.06), rgba(216,242,0,0.01))",
@@ -121,7 +123,7 @@ export default function AboutSection() {
           </motion.div>
 
           <motion.div
-            className="floating-card p-8"
+            className="floating-card-premium shimmer-border p-8"
             style={{
               borderRadius: 32,
               background: "linear-gradient(135deg, rgba(167,216,255,0.06), rgba(167,216,255,0.01))",
@@ -147,7 +149,7 @@ export default function AboutSection() {
           {values.map((value, i) => (
             <motion.div
               key={value.title}
-              className="floating-card p-6 group"
+              className="floating-card stat-card-glow p-6 group"
               style={{ borderRadius: 28 }}
               initial={{ opacity: 0, y: 25 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -168,7 +170,7 @@ export default function AboutSection() {
 
         {/* Accreditations */}
         <motion.div
-          className="floating-card p-8 text-center"
+          className="floating-card shimmer-border p-8 text-center"
           style={{ borderRadius: 32 }}
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}

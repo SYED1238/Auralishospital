@@ -7,25 +7,24 @@ import { usePathname } from "next/navigation";
 
 const navItems = [
   { label: "Dashboard", href: "/patient", icon: "⬡" },
-  { label: "My Health", href: "/patient/health", icon: "♡" },
-  { label: "Timeline", href: "/patient/timeline", icon: "◎" },
   { label: "Appointments", href: "/patient/appointments", icon: "📅" },
-  { label: "Prescriptions", href: "/patient/prescriptions", icon: "💊" },
+  { label: "Medical Records", href: "/patient/health", icon: "♡" },
+  { label: "Treatment Timeline", href: "/patient/timeline", icon: "◎" },
   { label: "Lab Reports", href: "/patient/lab-reports", icon: "🧪" },
-  { label: "Imaging", href: "/patient/imaging", icon: "🔬" },
-  { label: "Bills", href: "/patient/bills", icon: "💰" },
-  { label: "AI Doctor", href: "/patient/ai-doctor", icon: "✦" },
-  { label: "Family", href: "/patient/family", icon: "👨‍👩‍👧" },
-  { label: "Notifications", href: "/patient/notifications", icon: "🔔" },
+  { label: "Prescriptions", href: "/patient/prescriptions", icon: "💊" },
+  { label: "Medical Imaging", href: "/patient/imaging", icon: "🔬" },
+  { label: "Billing", href: "/patient/bills", icon: "💰" },
+  { label: "Insurance", href: "/patient/insurance", icon: "🛡️" },
+  { label: "AI Health Assistant", href: "/patient/ai-doctor", icon: "✦" },
   { label: "Settings", href: "/patient/settings", icon: "⚙️" },
 ];
 
 const mobileBottomTabs = [
   { label: "Home", href: "/patient", icon: "⬡" },
-  { label: "Vitals", href: "/patient/health", icon: "♡" },
   { label: "Timeline", href: "/patient/timeline", icon: "◎" },
-  { label: "AI Doctor", href: "/patient/ai-doctor", icon: "✦" },
+  { label: "AI Assistant", href: "/patient/ai-doctor", icon: "✦" },
   { label: "Appointments", href: "/patient/appointments", icon: "📅" },
+  { label: "Records", href: "/patient/health", icon: "♡" },
 ];
 
 export default function PatientLayout({ children }: { children: React.ReactNode }) {
