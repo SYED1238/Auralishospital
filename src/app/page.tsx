@@ -5,7 +5,6 @@ import HospitalGalleryCarousel from "@/components/gallery/HospitalGalleryCarouse
 import HomePortalHub from "@/components/home/HomePortalHub";
 import WhyChooseUs from "@/components/marketing/WhyChooseUs";
 import AIAssistant from "@/components/ai/AIAssistant";
-import TestimonialsSection from "@/components/marketing/TestimonialsSection";
 import AppointmentBooking from "@/components/marketing/AppointmentBooking";
 import Footer from "@/components/footer/Footer";
 
@@ -19,7 +18,6 @@ export default function Home() {
         <HomePortalHub />
         <WhyChooseUs />
         <AIAssistant />
-        <TestimonialsSection />
         <AppointmentBooking />
       </main>
       <Footer />

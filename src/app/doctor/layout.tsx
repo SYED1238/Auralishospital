@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -13,6 +13,7 @@ const doctorNav = [
   { label: "Prescriptions", href: "/doctor/prescriptions", icon: "💊" },
   { label: "Lab Review", href: "/doctor/lab-reports", icon: "🧪" },
   { label: "Analytics", href: "/doctor/analytics", icon: "📊" },
+  { label: "Profile & Settings", href: "/doctor/settings", icon: "⚙️" },
 ];
 
 const mobileDoctorTabs = [
@@ -20,13 +21,43 @@ const mobileDoctorTabs = [
   { label: "Patients", href: "/doctor/patients", icon: "👥" },
   { label: "Queue", href: "/doctor/queue", icon: "⏳" },
   { label: "Surgeries", href: "/doctor/schedule", icon: "🔪" },
-  { label: "Analytics", href: "/doctor/analytics", icon: "📊" },
+  { label: "Settings", href: "/doctor/settings", icon: "⚙️" },
 ];
 
 export default function DoctorLayout({ children }: { children: React.ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeProfile, setActiveProfile] = useState({
+    name: "Dr. James Chen",
+    specialty: "Senior Cardiologist · On Duty",
+    avatar: "👨‍⚕️",
+  });
   const pathname = usePathname();
+
+  useEffect(() => {
+    const loadDoctor = () => {
+      try {
+        const saved = localStorage.getItem("auralis_current_doctor_profile");
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          setActiveProfile({
+            name: parsed.name || "Dr. James Chen",
+            specialty: parsed.specialty || "Senior Cardiologist · On Duty",
+            avatar: parsed.avatar || "👨‍⚕️",
+          });
+        }
+      } catch (e) {
+        console.error("Error loading active doctor:", e);
+      }
+    };
+
+    loadDoctor();
+    // Listen for storage changes if updated in settings
+    window.addEventListener("storage", loadDoctor);
+    return () => window.removeEventListener("storage", loadDoctor);
+  }, [pathname]);
+
+  const isImg = typeof activeProfile.avatar === "string" && (activeProfile.avatar.startsWith("data:image") || activeProfile.avatar.startsWith("http") || activeProfile.avatar.startsWith("/"));
 
   return (
     <div className="min-h-screen flex flex-col lg:flex-row overflow-x-hidden" style={{ background: "#F5F4F1" }}>
@@ -37,21 +68,27 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
         transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] as const }}
         style={{ background: "#FFFFFF", borderRight: "1px solid rgba(0,0,0,0.06)" }}
       >
-        <div className="p-4 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "linear-gradient(135deg, #FF8E8E, #E06060)" }}>
-            <span className="text-sm font-bold text-white">Dr</span>
+        <Link href="/doctor/settings">
+          <div className="p-4 flex items-center gap-3 cursor-pointer hover:bg-black/[0.02] transition-colors">
+            <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 overflow-hidden shadow-sm" style={{ background: isImg ? "transparent" : "linear-gradient(135deg, #FF8E8E, #E06060)" }}>
+              {isImg ? (
+                <img src={activeProfile.avatar} alt={activeProfile.name} className="w-full h-full object-cover" />
+              ) : (
+                <span className="text-sm font-bold text-white">Dr</span>
+              )}
+            </div>
+            <AnimatePresence>
+              {!collapsed && (
+                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="min-w-0">
+                  <span className="text-sm font-bold truncate block">{activeProfile.name}</span>
+                  <p className="text-[10px] text-[#ABABAB] truncate">Cardiology Dept</p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-          <AnimatePresence>
-            {!collapsed && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-                <span className="text-sm font-bold whitespace-nowrap">Clinical Console</span>
-                <p className="text-[9px] text-[#ABABAB]">Cardiology Dept</p>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        </Link>
 
-        <nav className="flex-1 px-3 py-2 space-y-1">
+        <nav className="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
           {doctorNav.map((item) => {
             const active = pathname === item.href;
             return (
@@ -74,16 +111,20 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
 
       {/* Mobile Header */}
       <div className="lg:hidden sticky top-0 left-0 right-0 z-40 glass-strong px-4 py-3 flex items-center justify-between border-b border-[rgba(0,0,0,0.06)]">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl flex items-center justify-center text-xs font-bold text-white" style={{ background: "linear-gradient(135deg, #FF8E8E, #E06060)" }}>
-            Dr
+        <Link href="/doctor/settings" className="flex items-center gap-2.5 min-w-0">
+          <div className="w-9 h-9 rounded-xl flex items-center justify-center text-xs font-bold text-white overflow-hidden shadow-sm shrink-0" style={{ background: isImg ? "transparent" : "linear-gradient(135deg, #FF8E8E, #E06060)" }}>
+            {isImg ? (
+              <img src={activeProfile.avatar} alt="Dr" className="w-full h-full object-cover" />
+            ) : (
+              <span>Dr</span>
+            )}
           </div>
-          <div>
-            <span className="text-xs font-bold block leading-none">Doctor Console</span>
-            <span className="text-[9px] text-[#7A7A7A]">Dr. James Chen</span>
+          <div className="min-w-0">
+            <span className="text-xs font-bold block leading-none truncate">{activeProfile.name}</span>
+            <span className="text-[9px] text-[#7A7A7A] truncate block">Doctor Console · Profile</span>
           </div>
-        </div>
-        <div className="flex items-center gap-2">
+        </Link>
+        <div className="flex items-center gap-2 shrink-0">
           <span className="text-[9px] px-2.5 py-1 rounded-full bg-[rgba(122,229,130,0.15)] text-[#4CAF50] font-bold">● 3 Waiting</span>
           <motion.button onClick={() => setMobileOpen(!mobileOpen)} whileTap={{ scale: 0.9 }} className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "#F5F4F1" }}>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#181818" strokeWidth="2" strokeLinecap="round">
@@ -99,7 +140,7 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
           <motion.div className="fixed inset-0 z-50 lg:hidden" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
             <div className="absolute inset-0 bg-[rgba(0,0,0,0.3)] backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
             <motion.div
-              className="absolute top-14 left-3 right-3 glass-strong p-3 space-y-1"
+              className="absolute top-14 left-3 right-3 glass-strong p-3 space-y-1 max-h-[80vh] overflow-y-auto"
               style={{ borderRadius: 24, border: "1px solid rgba(0,0,0,0.06)" }}
               initial={{ opacity: 0, y: -10, scale: 0.98 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -127,12 +168,20 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
           {/* Top Desktop Bar */}
           <div className="hidden lg:flex items-center justify-between px-8 py-4 border-b border-[rgba(0,0,0,0.06)]" style={{ background: "rgba(255,255,255,0.6)", backdropFilter: "blur(20px)" }}>
             <div>
-              <h1 className="text-lg font-bold">Dr. James Chen</h1>
-              <p className="text-xs text-[#7A7A7A]">Senior Cardiologist · On Duty</p>
+              <h1 className="text-lg font-bold">{activeProfile.name}</h1>
+              <p className="text-xs text-[#7A7A7A]">{activeProfile.specialty}</p>
             </div>
             <div className="flex items-center gap-3">
               <span className="text-[10px] px-3 py-1.5 rounded-full bg-[rgba(122,229,130,0.15)] text-[#4CAF50] font-medium">● 3 Patients in Queue</span>
-              <div className="w-9 h-9 rounded-xl flex items-center justify-center text-sm" style={{ background: "#F5F4F1" }}>👨‍⚕️</div>
+              <Link href="/doctor/settings">
+                <div className="w-10 h-10 rounded-xl flex items-center justify-center text-sm overflow-hidden border border-black/10 shadow-sm hover:scale-105 transition-transform" style={{ background: "#F5F4F1" }}>
+                  {isImg ? (
+                    <img src={activeProfile.avatar} alt={activeProfile.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <span>{activeProfile.avatar}</span>
+                  )}
+                </div>
+              </Link>
             </div>
           </div>
           <div className="p-4 sm:p-6 lg:p-8 max-w-full overflow-x-hidden">{children}</div>
@@ -148,7 +197,6 @@ export default function DoctorLayout({ children }: { children: React.ReactNode }
               <div className="flex flex-col items-center py-1 rounded-xl transition-all min-h-[44px] justify-center" style={{ color: active ? "#181818" : "#999999" }}>
                 <span className="text-lg mb-0.5" style={{ transform: active ? "scale(1.15)" : "scale(1)" }}>{tab.icon}</span>
                 <span className="text-[9px] font-semibold tracking-tight">{tab.label}</span>
-                {active && <motion.div layoutId="doctor-mobile-indicator" className="w-1 h-1 rounded-full bg-[#FF8E8E] mt-0.5" />}
               </div>
             </Link>
           );
