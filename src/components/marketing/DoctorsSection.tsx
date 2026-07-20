@@ -252,11 +252,11 @@ export default function DoctorsSection() {
         <motion.div className="text-center mb-16 relative" initial={{ opacity: 0, y: 20 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
             <div className="flex-1 text-center sm:text-left">
-              <motion.div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full mb-4 shimmer-border" style={{ background: "rgba(255, 255, 255, 0.08)", backdropFilter: "blur(12px)" }}>
+              <motion.div className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full mb-4 shimmer-border" style={{ background: "rgba(255, 255, 255, 0.8)", backdropFilter: "blur(12px)" }}>
                 <span className="w-2 h-2 rounded-full bg-[#D8F200] glow-dot" />
-                <span className="text-xs font-bold tracking-[0.15em] text-white uppercase">Auralis Clinical Faculty</span>
+                <span className="text-xs font-bold tracking-[0.15em] text-[#181818] uppercase">Auralis Clinical Faculty</span>
               </motion.div>
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-2 text-white" style={{ letterSpacing: "-0.03em" }}>
+              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight mb-2" style={{ letterSpacing: "-0.03em" }}>
                 Meet Our <span className="text-gradient-vivid">Doctors</span>
               </h2>
             </div>
@@ -264,16 +264,16 @@ export default function DoctorsSection() {
             {/* Jaw-Dropping Add Faculty Profile Button */}
             <motion.button
               onClick={() => setShowAddModal(true)}
-              className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-black flex items-center gap-2.5 shadow-xl transition-all relative overflow-hidden group shrink-0 border border-white/20"
+              className="px-6 py-3.5 rounded-full text-xs sm:text-sm font-black flex items-center gap-2.5 shadow-xl transition-all relative overflow-hidden group shrink-0 border border-black/10"
               style={{
-                background: "linear-gradient(135deg, #D8F200, #B8D000)",
-                color: "#181818",
-                boxShadow: "0 12px 32px rgba(216,242,0,0.3)",
+                background: "linear-gradient(135deg, #181818, #2A2A2A)",
+                color: "#FFFFFF",
+                boxShadow: "0 12px 32px rgba(0,0,0,0.25)",
               }}
-              whileHover={{ scale: 1.04, boxShadow: "0 16px 48px rgba(216,242,0,0.45)" }}
+              whileHover={{ scale: 1.04, boxShadow: "0 16px 48px rgba(0,0,0,0.35)" }}
               whileTap={{ scale: 0.96 }}
             >
-              <span className="w-6 h-6 rounded-full bg-[#181818] text-[#D8F200] flex items-center justify-center font-black text-sm">+</span>
+              <span className="w-6 h-6 rounded-full bg-[#D8F200] text-[#181818] flex items-center justify-center font-black text-sm">+</span>
               <span>Onboard & Add Doctor Profile</span>
             </motion.button>
           </div>
@@ -294,8 +294,8 @@ export default function DoctorsSection() {
                   className="floating-card-premium stat-card-glow cursor-pointer group flex flex-col justify-between overflow-hidden relative shimmer-border"
                   style={{
                     borderRadius: 32,
-                    background: "#1C222C",
-                    boxShadow: "0 16px 48px rgba(0,0,0,0.4), 0 2px 12px rgba(0,0,0,0.2)",
+                    background: "#FFFFFF",
+                    boxShadow: "0 16px 48px rgba(0,0,0,0.06), 0 2px 12px rgba(0,0,0,0.03)",
                   }}
                   layout
                   initial={{ opacity: 0, scale: 0.92, y: 30 }}
@@ -306,7 +306,7 @@ export default function DoctorsSection() {
                 >
                   {/* Upper Luminous Banner / ID Badge Header */}
                   <div
-                    className="relative p-5 pt-6 pb-12 overflow-hidden border-b border-white/10"
+                    className="relative p-5 pt-6 pb-12 overflow-hidden border-b border-black/[0.04]"
                     style={{
                       background: `linear-gradient(135deg, ${doc.color}25 0%, ${doc.color}05 100%)`,
                     }}
@@ -319,18 +319,18 @@ export default function DoctorsSection() {
                         className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-bold tracking-wide"
                         style={{
                           background: doc.available ? "rgba(122,229,130,0.2)" : "rgba(171,171,171,0.2)",
-                          color: doc.available ? "#7AE582" : "#A0A8B8",
+                          color: doc.available ? "#1F7A26" : "#686868",
                           border: `1px solid ${doc.available ? "rgba(122,229,130,0.5)" : "rgba(171,171,171,0.4)"}`,
                         }}
                       >
                         <span
                           className="w-2 h-2 rounded-full"
-                          style={{ background: doc.available ? "#7AE582" : "#A0A8B8" }}
+                          style={{ background: doc.available ? "#7AE582" : "#ABABAB" }}
                         />
                         <span>{doc.available ? "AVAILABLE NOW" : "IN SURGERY"}</span>
                       </div>
 
-                      <div className="text-[10px] font-mono font-bold tracking-wider text-[#A0A8B8] px-2.5 py-0.5 rounded bg-[#141820]/80 backdrop-blur-sm border border-white/10">
+                      <div className="text-[10px] font-mono font-bold tracking-wider text-[#7A7A7A] px-2.5 py-0.5 rounded bg-white/70 backdrop-blur-sm border border-black/[0.05]">
                         {doc.id}
                       </div>
                     </div>
@@ -352,9 +352,9 @@ export default function DoctorsSection() {
                   <div className="px-6 -mt-10 relative z-20 flex items-end justify-between">
                     <div className="relative">
                       <motion.div
-                        className="w-22 h-22 rounded-3xl flex items-center justify-center text-4xl shadow-xl relative overflow-hidden group-hover:scale-105 transition-transform duration-500 bg-[#141820]"
+                        className="w-22 h-22 rounded-3xl flex items-center justify-center text-4xl shadow-xl relative overflow-hidden group-hover:scale-105 transition-transform duration-500 bg-white"
                         style={{
-                          border: "3px solid #1C222C",
+                          border: "3px solid #FFFFFF",
                           boxShadow: `0 12px 32px ${doc.color}35`,
                         }}
                       >
@@ -364,7 +364,7 @@ export default function DoctorsSection() {
                           <span className="text-4xl">{doc.avatar}</span>
                         )}
                       </motion.div>
-                      <div className="absolute -bottom-2 -right-3 px-2 py-0.5 rounded-md bg-[#D8F200] text-[#181818] text-[9px] font-mono font-bold shadow">
+                      <div className="absolute -bottom-2 -right-3 px-2 py-0.5 rounded-md bg-[#181818] text-[#FFFFFF] text-[9px] font-mono font-bold shadow">
                         {doc.credentials.split(",")[0]}
                       </div>
                     </div>
@@ -374,34 +374,34 @@ export default function DoctorsSection() {
                   <div className="p-6 pt-5 flex-1 flex flex-col justify-between">
                     <div>
                       <div className="mb-3">
-                        <h3 className="text-xl font-bold text-white tracking-tight group-hover:text-[#D8F200] transition-colors">
+                        <h3 className="text-xl font-bold text-[#181818] tracking-tight group-hover:text-[#000000] transition-colors">
                           {doc.name}
                         </h3>
-                        <p className="text-xs font-semibold tracking-wide text-[#A0A8B8]">
-                          {doc.specialty} • <span className="font-mono text-[11px] text-[#A0A8B8]">{doc.credentials}</span>
+                        <p className="text-xs font-semibold tracking-wide text-[#7A7A7A]">
+                          {doc.specialty} • <span className="font-mono text-[11px] text-[#ABABAB]">{doc.credentials}</span>
                         </p>
                       </div>
 
-                      <p className="text-xs text-[#A0A8B8] leading-relaxed line-clamp-2 min-h-[36px] bg-[#141820] p-2.5 rounded-xl border border-white/10 mb-5 font-medium">
+                      <p className="text-xs text-[#686868] leading-relaxed line-clamp-2 min-h-[36px] bg-[#FAFAF8] p-2.5 rounded-xl border border-black/[0.03] mb-5 font-medium">
                         "{doc.tagline}"
                       </p>
                     </div>
 
                     {/* Luxury Glass Stat Strip */}
-                    <div className="grid grid-cols-3 gap-2 p-2 rounded-2xl bg-[#161B22] border border-white/10 mb-5">
-                      <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                        <div className="text-xs sm:text-sm font-black text-white">{doc.experience}</div>
-                        <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Experience</div>
+                    <div className="grid grid-cols-3 gap-2 p-2 rounded-2xl bg-[#F8F8F6] border border-black/[0.04] mb-5">
+                      <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                        <div className="text-xs sm:text-sm font-black text-[#181818]">{doc.experience}</div>
+                        <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Experience</div>
                       </div>
-                      <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                        <div className="text-xs sm:text-sm font-black text-white flex items-center justify-center gap-0.5">
+                      <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                        <div className="text-xs sm:text-sm font-black text-[#181818] flex items-center justify-center gap-0.5">
                           <span className="text-[#E5B800] text-sm">★</span> {doc.rating}
                         </div>
-                        <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Rating</div>
+                        <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Rating</div>
                       </div>
-                      <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                        <div className="text-xs sm:text-sm font-black text-white">{doc.patients}</div>
-                        <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Patients</div>
+                      <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                        <div className="text-xs sm:text-sm font-black text-[#181818]">{doc.patients}</div>
+                        <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Patients</div>
                       </div>
                     </div>
 
@@ -412,9 +412,9 @@ export default function DoctorsSection() {
                       style={{
                         background: doc.available
                           ? "linear-gradient(135deg, #D8F200 0%, #B8D000 100%)"
-                          : "#222A36",
-                        color: doc.available ? "#181818" : "#A0A8B8",
-                        border: doc.available ? "1px solid rgba(216,242,0,0.5)" : "1px solid rgba(255,255,255,0.1)",
+                          : "#EFECE8",
+                        color: doc.available ? "#181818" : "#7A7A7A",
+                        border: doc.available ? "1px solid rgba(216,242,0,0.5)" : "1px solid rgba(0,0,0,0.06)",
                       }}
                       whileHover={doc.available ? { scale: 1.02, boxShadow: "0 8px 24px rgba(216,242,0,0.4)" } : {}}
                       whileTap={{ scale: 0.98 }}
@@ -474,26 +474,26 @@ export default function DoctorsSection() {
             onClick={() => setShowAddModal(false)}
           >
             <motion.div
-              className="w-full max-w-2xl bg-[#1C222C] rounded-[32px] sm:rounded-[40px] shadow-2xl overflow-hidden border border-white/15 max-h-[90vh] flex flex-col text-white"
+              className="w-full max-w-2xl bg-white rounded-[32px] sm:rounded-[40px] shadow-2xl overflow-hidden border border-black/10 max-h-[90vh] flex flex-col"
               initial={{ scale: 0.92, y: 30 }}
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.92, y: 30 }}
               onClick={(e) => e.stopPropagation()}
             >
               {/* Modal Header */}
-              <div className="p-5 sm:p-7 bg-[#161B22] border-b border-white/10 flex items-center justify-between">
+              <div className="p-5 sm:p-7 bg-[#FAFAF8] border-b border-black/[0.06] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[#D8F200] text-[#181818] flex items-center justify-center text-xl font-bold shadow-md">
+                  <div className="w-11 h-11 rounded-2xl bg-[#181818] text-[#D8F200] flex items-center justify-center text-xl font-bold shadow-md">
                     +
                   </div>
                   <div>
-                    <h3 className="text-lg sm:text-xl font-black text-white">Onboard Faculty Doctor</h3>
-                    <p className="text-xs text-[#A0A8B8]">Add a specialist profile with portrait image upload</p>
+                    <h3 className="text-lg sm:text-xl font-black text-[#181818]">Onboard Faculty Doctor</h3>
+                    <p className="text-xs text-[#7A7A7A]">Add a specialist profile with portrait image upload</p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowAddModal(false)}
-                  className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-sm flex items-center justify-center transition-colors"
+                  className="w-9 h-9 rounded-full bg-[#EFECE6] hover:bg-[#E2DFD9] text-[#181818] font-bold text-sm flex items-center justify-center transition-colors"
                 >
                   ✕
                 </button>
@@ -502,14 +502,14 @@ export default function DoctorsSection() {
               {/* Scrollable Form Body */}
               <form onSubmit={handleAddDoctor} className="p-5 sm:p-7 space-y-5 overflow-y-auto flex-1">
                 {/* Image Upload Option / Avatar Selection */}
-                <div className="p-4 rounded-3xl bg-[#161B22] border border-white/10">
-                  <label className="block text-xs font-black text-white uppercase tracking-wider mb-3">
+                <div className="p-4 rounded-3xl bg-[#F8F8F6] border border-black/[0.05]">
+                  <label className="block text-xs font-black text-[#181818] uppercase tracking-wider mb-3">
                     📸 Doctor Profile Image Upload or Avatar Selection
                   </label>
 
                   <div className="flex flex-col sm:flex-row items-center gap-5">
                     {/* Live Preview Squircle */}
-                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#141820] border-2 border-white/10 shadow-lg flex items-center justify-center overflow-hidden shrink-0 relative group">
+                    <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-white border-2 border-[#181818]/10 shadow-lg flex items-center justify-center overflow-hidden shrink-0 relative group">
                       {imagePreview ? (
                         <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
                       ) : (
@@ -523,26 +523,25 @@ export default function DoctorsSection() {
                     {/* Image File Picker & Avatar Options */}
                     <div className="flex-1 space-y-3 w-full">
                       <div>
-                        <label className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-[#D8F200] text-[#181818] text-xs font-black cursor-pointer hover:bg-[#C2DA00] transition-all shadow-md w-full sm:w-auto">
+                        <label className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-[#181818] text-white text-xs font-bold cursor-pointer hover:bg-black transition-all shadow-md w-full sm:w-auto">
                           <span>📁 Upload Photo from Device</span>
                           <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
                         </label>
-                        <p className="text-[10px] text-[#A0A8B8] mt-1.5">Supports PNG, JPG, or WebP. Automatically scales to profile frame.</p>
+                        <p className="text-[10px] text-[#8A8A8A] mt-1.5">Supports PNG, JPG, or WebP. Automatically scales to profile frame.</p>
                       </div>
 
-                      <div className="pt-2 border-t border-white/10">
-                        <span className="text-[11px] font-bold text-[#A0A8B8] block mb-2">Or pick a clinical icon avatar:</span>
+                      <div className="pt-2 border-t border-black/[0.05]">
+                        <span className="text-[11px] font-bold text-[#686868] block mb-2">Or pick a clinical icon avatar:</span>
                         <div className="flex items-center gap-2 flex-wrap">
                           {["👨‍⚕️", "👩‍⚕️", "🧑‍⚕️", "👨‍🔬", "👩‍🔬", "🩺", "🧠", "🫀"].map((av) => (
                             <button
                               key={av}
                               type="button"
                               onClick={() => { setFormData({ ...formData, avatar: av }); setImagePreview(null); }}
-                              className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl transition-all border ${
-                                !imagePreview && formData.avatar === av
+                              className={`w-10 h-10 rounded-xl flex items-center justify-center text-xl transition-all border ${!imagePreview && formData.avatar === av
                                   ? "bg-[#D8F200] border-[#181818] scale-110 shadow-md"
-                                  : "bg-[#141820] border-white/10 hover:bg-white/10"
-                              }`}
+                                  : "bg-white border-black/10 hover:bg-[#F0EEEA]"
+                                }`}
                             >
                               {av}
                             </button>
@@ -556,23 +555,23 @@ export default function DoctorsSection() {
                 {/* Grid Inputs for Name & Department */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-white mb-1.5">Doctor Full Name *</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Doctor Full Name *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Dr. Alexander Vance"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white placeholder:text-[#6A7282]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-white mb-1.5">Clinical Department *</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Clinical Department *</label>
                     <select
                       value={formData.department}
                       onChange={(e) => setFormData({ ...formData, department: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     >
                       <option value="Cardiology">🫀 Cardiology</option>
                       <option value="Neurology">🧠 Neurology</option>
@@ -589,25 +588,25 @@ export default function DoctorsSection() {
                 {/* Grid Inputs for Specialty & Credentials */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-white mb-1.5">Specialty Title *</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Specialty Title *</label>
                     <input
                       type="text"
                       required
                       placeholder="e.g. Lead Cardiothoracic Surgeon"
                       value={formData.specialty}
                       onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white placeholder:text-[#6A7282]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-white mb-1.5">Credentials</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Credentials</label>
                     <input
                       type="text"
                       placeholder="e.g. MD, FACS"
                       value={formData.credentials}
                       onChange={(e) => setFormData({ ...formData, credentials: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white placeholder:text-[#6A7282]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     />
                   </div>
                 </div>
@@ -615,34 +614,34 @@ export default function DoctorsSection() {
                 {/* Experience & Tagline */}
                 <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-white mb-1.5">Experience</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Experience</label>
                     <input
                       type="text"
                       placeholder="e.g. 15 yrs"
                       value={formData.experience}
                       onChange={(e) => setFormData({ ...formData, experience: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white placeholder:text-[#6A7282]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     />
                   </div>
 
                   <div className="sm:col-span-3">
-                    <label className="block text-xs font-bold text-white mb-1.5">Clinical Philosophy / Tagline</label>
+                    <label className="block text-xs font-bold text-[#181818] mb-1.5">Clinical Philosophy / Tagline</label>
                     <input
                       type="text"
                       placeholder="e.g. Dedicated to minimally invasive precision and rapid recovery."
                       value={formData.tagline}
                       onChange={(e) => setFormData({ ...formData, tagline: e.target.value })}
-                      className="w-full px-4 py-3 rounded-2xl bg-[#141820] border border-white/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#D8F200] text-white placeholder:text-[#6A7282]"
+                      className="w-full px-4 py-3 rounded-2xl bg-[#FAFAF8] border border-black/10 text-xs sm:text-sm font-semibold focus:outline-none focus:border-[#181818]"
                     />
                   </div>
                 </div>
 
                 {/* Modal Footer Actions */}
-                <div className="pt-4 border-t border-white/10 flex items-center justify-end gap-3">
+                <div className="pt-4 border-t border-black/[0.06] flex items-center justify-end gap-3">
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="px-6 py-3 rounded-2xl text-xs font-bold bg-white/10 hover:bg-white/20 text-white transition-colors"
+                    className="px-6 py-3 rounded-2xl text-xs font-bold bg-[#F5F4F1] hover:bg-[#EBE9E4] text-[#181818] transition-colors"
                   >
                     Cancel
                   </button>

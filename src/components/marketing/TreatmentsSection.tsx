@@ -99,8 +99,8 @@ export default function TreatmentsSection() {
                 className="floating-card-premium stat-card-glow cursor-pointer group flex flex-col justify-between overflow-hidden relative shimmer-border"
                 style={{
                   borderRadius: 32,
-                  background: "#1C222C",
-                  boxShadow: "0 16px 48px rgba(0,0,0,0.4), 0 2px 12px rgba(0,0,0,0.2)",
+                  background: "#FFFFFF",
+                  boxShadow: "0 16px 48px rgba(0,0,0,0.06), 0 2px 12px rgba(0,0,0,0.03)",
                 }}
                 layout
                 initial={{ opacity: 0, scale: 0.92, y: 30 }}
@@ -111,7 +111,7 @@ export default function TreatmentsSection() {
               >
                 {/* Upper Luminous Protocol Banner */}
                 <div
-                  className="relative p-5 pt-6 pb-12 overflow-hidden border-b border-white/10"
+                  className="relative p-5 pt-6 pb-12 overflow-hidden border-b border-black/[0.04]"
                   style={{
                     background: `linear-gradient(135deg, ${t.color}25 0%, ${t.color}05 100%)`,
                   }}
@@ -119,12 +119,12 @@ export default function TreatmentsSection() {
                   <div className="absolute inset-0 bg-grid-pattern opacity-30 pointer-events-none" />
 
                   <div className="relative z-10 flex items-center justify-between gap-2 mb-6">
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-[#141820]/80 backdrop-blur-sm border border-white/10 text-white">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase bg-white/70 backdrop-blur-sm border border-black/[0.05] text-[#181818]">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#7AE582] glow-dot" />
                       <span>AI-Guided Protocol</span>
                     </div>
 
-                    <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded uppercase" style={{ background: `${t.color}20`, color: t.color === "#D8F200" ? "#D8F200" : t.color }}>
+                    <span className="text-[10px] font-mono font-bold tracking-wider px-2 py-0.5 rounded uppercase" style={{ background: `${t.color}20`, color: t.color === "#D8F200" ? "#8B8B00" : t.color }}>
                       {t.dept} Suite
                     </span>
                   </div>
@@ -135,8 +135,8 @@ export default function TreatmentsSection() {
                   <motion.div
                     className="w-20 h-20 rounded-3xl flex items-center justify-center text-3xl shadow-xl relative overflow-hidden group-hover:scale-105 transition-transform duration-500"
                     style={{
-                      background: `radial-gradient(circle at 30% 30%, #161B22, ${t.color}30)`,
-                      border: "3px solid #1C222C",
+                      background: `radial-gradient(circle at 30% 30%, #FFFFFF, ${t.color}30)`,
+                      border: "3px solid #FFFFFF",
                       boxShadow: `0 12px 32px ${t.color}35`,
                     }}
                   >
@@ -147,35 +147,35 @@ export default function TreatmentsSection() {
                 {/* Body Content */}
                 <div className="p-6 pt-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="text-xl font-bold text-white tracking-tight mb-2 group-hover:text-[#D8F200] transition-colors">
+                    <h3 className="text-xl font-bold text-[#181818] tracking-tight mb-2 group-hover:text-[#000000] transition-colors">
                       {t.name}
                     </h3>
-                    <p className="text-xs text-[#A0A8B8] leading-relaxed line-clamp-3 bg-[#141820] p-3 rounded-xl border border-white/10 mb-5 font-medium min-h-[56px]">
+                    <p className="text-xs text-[#686868] leading-relaxed line-clamp-3 bg-[#FAFAF8] p-3 rounded-xl border border-black/[0.03] mb-5 font-medium min-h-[56px]">
                       {t.description}
                     </p>
                   </div>
 
                   {/* Glass Bento Stats */}
-                  <div className="grid grid-cols-3 gap-2 p-2 rounded-2xl bg-[#161B22] border border-white/10 mb-5">
-                    <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                      <div className="text-xs sm:text-sm font-black text-[#7AE582]">{t.success}</div>
-                      <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Success</div>
+                  <div className="grid grid-cols-3 gap-2 p-2 rounded-2xl bg-[#F8F8F6] border border-black/[0.04] mb-5">
+                    <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                      <div className="text-xs sm:text-sm font-black text-[#228B22]">{t.success}</div>
+                      <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Success</div>
                     </div>
-                    <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                      <div className="text-xs sm:text-sm font-black text-white">{t.duration}</div>
-                      <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Duration</div>
+                    <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                      <div className="text-xs sm:text-sm font-black text-[#181818]">{t.duration}</div>
+                      <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Duration</div>
                     </div>
-                    <div className="text-center py-2 px-1 rounded-xl bg-[#1C222C]/80 shadow-2xs border border-white/5">
-                      <div className="text-xs sm:text-sm font-black text-white">{t.recovery}</div>
-                      <div className="text-[9px] font-bold text-[#A0A8B8] uppercase tracking-wider mt-0.5">Recovery</div>
+                    <div className="text-center py-2 px-1 rounded-xl bg-white/80 shadow-2xs border border-black/[0.02]">
+                      <div className="text-xs sm:text-sm font-black text-[#181818]">{t.recovery}</div>
+                      <div className="text-[9px] font-bold text-[#8A8A8A] uppercase tracking-wider mt-0.5">Recovery</div>
                     </div>
                   </div>
 
                   {/* Always Visible Protocol CTA */}
                   <motion.a
                     href="#booking"
-                    className="w-full py-3.5 rounded-2xl text-xs font-bold tracking-wide flex items-center justify-center gap-2 transition-all relative overflow-hidden shadow-sm bg-[#141820] text-white border border-white/10 hover:border-[#D8F200] hover:bg-white/10"
-                    whileHover={{ scale: 1.02, boxShadow: "0 8px 24px rgba(216,242,0,0.2)" }}
+                    className="w-full py-3.5 rounded-2xl text-xs font-bold tracking-wide flex items-center justify-center gap-2 transition-all relative overflow-hidden shadow-sm bg-[#FAFAF8] text-[#181818] border border-black/[0.06] hover:border-[#D8F200] hover:bg-white"
+                    whileHover={{ scale: 1.02, boxShadow: "0 8px 24px rgba(0,0,0,0.06)" }}
                     whileTap={{ scale: 0.98 }}
                   >
                     <span>🔬 View Clinical Protocol & Book</span>
